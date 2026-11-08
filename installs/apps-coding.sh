@@ -9,7 +9,7 @@ YAY_PACKAGES+=(
 
 PACMAN_PACKAGES+=(
   zed
-  intellij-idea-community-edition
+  intellij-idea-oss
   go-task
 )
 
