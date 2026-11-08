@@ -4,8 +4,6 @@ YAY_PACKAGES+=(
   visual-studio-code-bin
   sublime-text-4
   tableplus
-  postman-bin
-  hoppscotch-bin
   redisinsight-bin
 )
 
@@ -14,12 +12,6 @@ PACMAN_PACKAGES+=(
   intellij-idea-community-edition
   go-task
 )
-
-if ! $WORK; then
-  YAY_PACKAGES+=(
-    rider
-  )
-fi
 
 VSCODE_EXTENSIONS+=(
   enkia.tokyo-night
@@ -39,6 +31,5 @@ VSCODE_EXTENSIONS+=(
 if ! $WORK; then
   VSCODE_EXTENSIONS+=(
     ms-dotnettools.csdevkit
-    visualstudiotoolsforunity.vstuc
   )
 fi

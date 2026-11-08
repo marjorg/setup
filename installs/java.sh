@@ -1,7 +1,7 @@
 #!/bin/bash
 
 MISE_PACKAGES+=(
-  java@25
+  java@lts
   kotlin@latest
   gradle@latest
   maven@latest

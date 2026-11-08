@@ -2,10 +2,9 @@
 bun = "latest"
 node = "lts"
 cmake = "latest"
-deno = "latest"
 go = "latest"
 gradle = "latest"
-java = "25"
+java = "lts"
 kotlin = { version = "latest", asset_pattern = "kotlin-compiler-*.zip", bin_path = "kotlinc/bin" }
 pnpm = "latest"
 python = "latest"

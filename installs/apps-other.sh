@@ -17,7 +17,6 @@ if ! $WORK; then
   YAY_PACKAGES+=(
     proton-vpn-gtk-app
     spotify
-    unityhub
   )
 
   PACMAN_PACKAGES+=(
