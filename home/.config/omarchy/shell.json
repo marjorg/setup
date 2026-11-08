@@ -1,8 +1,15 @@
 {
   "bar": {
-    "centerAnchor": "omarchy.clock",
     "layout": {
       "center": [
+        {
+          "format": "d. MMM 'W'ww HH:mm:ss",
+          "formatAlt": "dd MMMM yyyy - 'W'ww",
+          "id": "omarchy.clock",
+          "verticalFormat": "HH\n—\nmm"
+        }
+      ],
+      "centerBegin": [
         {
           "id": "omarchy.indicators",
           "items": [
@@ -11,15 +18,25 @@
             "Dnd",
             "StayAwake"
           ]
-        },
+        }
+      ],
+      "centerEnd": [
         {
-          "format": "d. MMM 'W'ww HH:mm:ss",
-          "formatAlt": "dd MMMM yyyy - 'W'ww",
-          "id": "omarchy.clock",
-          "verticalFormat": "HH\n—\nmm"
-        },
-        {
-          "id": "omarchy.elsewhen"
+          "id": "omarchy.elsewhen",
+          "cities": [
+            {
+              "name": "Los Angeles",
+              "zone": "America/Los_Angeles"
+            },
+            {
+              "name": "New York",
+              "zone": "America/New_York"
+            },
+            {
+              "name": "Beijing",
+              "zone": "Asia/Shanghai"
+            }
+          ]
         },
         {
           "id": "omarchy.weather"
@@ -59,7 +76,10 @@
       ]
     },
     "position": "top",
-    "transparent": false
+    "background": "opaque"
+  },
+  "dock": {
+    "pinned": []
   },
   "idle": {
     "lock": 600,

@@ -29,20 +29,24 @@
 -- o.bind("SUPER + PERIOD", nil, "omarchy-shell shell toggle omarchy.emojis")
 
 -- SUPER+SHIFT+S is bound to the Google Maps web app by default.
-hl.unbind("SUPER + SHIFT + S")
-o.bind("SUPER + SHIFT + S", "Screenshot to clipboard", "omarchy-capture-screenshot smart copy")
+o.rebind("SUPER + SHIFT + S", "Screenshot to clipboard", "omarchy-capture-screenshot smart copy")
 
 -- Swap the launcher menus: Super+Space goes straight to apps, Super+Alt+Space
 -- opens the full Omarchy menu (settings, themes, etc).
-hl.unbind("SUPER + SPACE")
-o.bind("SUPER + SPACE", "Apps menu", "omarchy-menu toggle apps")
-hl.unbind("SUPER + ALT + SPACE")
-o.bind("SUPER + ALT + SPACE", "Omarchy menu", "omarchy-menu toggle")
+o.rebind("SUPER + SPACE", "Apps menu", "omarchy-menu toggle apps")
+o.rebind("SUPER + ALT + SPACE", "Omarchy menu", "omarchy-menu toggle")
 
 -- Move window to workspace without following it
 for workspace = 1, 10 do
   local key = "SUPER + SHIFT + code:" .. tostring(workspace + 9)
-  hl.unbind(key)
-  o.bind(key, "Move window to workspace " .. workspace,
+  o.rebind(key, "Move window to workspace " .. workspace,
     hl.dsp.window.move({ workspace = tostring(workspace), follow = false }))
 end
+
+hl.unbind("SUPER + SHIFT + Q")
+hl.unbind("SUPER + SHIFT + T")
+hl.unbind("SUPER + CTRL + N")
+-- Must stay lower-case: xkbcommon has no "COMMA" keysym.
+hl.unbind("SUPER + comma")
+hl.unbind("SUPER + ALT + comma")
+hl.unbind("SUPER + CTRL + ALT + comma")
