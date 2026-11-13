@@ -1,7 +1,7 @@
 
 source "${HOME}/.profile"
 
-# mise — runtime version manager (node, bun, pnpm, go, etc.)
+# mise — runtime version manager (node, pnpm, go, etc.)
 eval "$(mise activate zsh --shims)"
 
 ### Added by Zinit's installer

@@ -8,7 +8,7 @@ source "$SCRIPT_DIR/scripts/utils.sh" "$@"
 PACMAN_PACKAGES=()
 YAY_PACKAGES=()
 MISE_PACKAGES=()
-BUN_PACKAGES=()
+PNPM_PACKAGES=()
 VSCODE_EXTENSIONS=()
 PRE_INSTALL_SCRIPTS=()
 POST_INSTALL_SCRIPTS=()
@@ -91,24 +91,24 @@ go_installed() {
   debug "Go tool '$binary_name' is already installed. Skipping."
 }
 
-bun_installed() {
+# Strips the version from an npm spec ("@scope/pkg@1" -> "@scope/pkg"). The
+# first character is skipped because a leading "@" marks a scope, not a version.
+npm_pkg_name() {
+  local rest="${1:1}"
+  echo "${1:0:1}${rest%%@*}"
+}
+
+pnpm_installed() {
   local pkg_name
+  pkg_name=$(npm_pkg_name "$1")
 
-  if [[ "$1" == @*/* ]]; then
-    # Scoped package: strip version after the second @
-    pkg_name="${1%@*}"
-    # If no version was specified, pkg_name equals pkg, which is fine
-    [[ "$pkg_name" == *"/"* ]] || pkg_name="$1"
-  else
-    pkg_name="${1%%@*}"
-  fi
-
-  if ! command -v bun >/dev/null 2>&1; then
+  if ! command -v pnpm >/dev/null 2>&1; then
     eval "$(mise activate bash)"
   fi
 
-  bun pm ls -g 2>/dev/null | grep -q "$pkg_name" || return 1
-  debug "Bun package '$pkg_name' is already installed. Skipping."
+  pnpm ls --global --depth=0 --json 2>/dev/null |
+    jq -e --arg name "$pkg_name" '.[0].dependencies[$name]' &>/dev/null || return 1
+  debug "pnpm package '$pkg_name' is already installed. Skipping."
 }
 
 # Sorts and dedupes $1 (package array name), filters it down to items that
@@ -158,7 +158,20 @@ install_bulk PACMAN_PACKAGES "Pacman packages" pacman_installed sudo pacman -Sy 
 install_bulk YAY_PACKAGES "Yay packages" yay_installed yay -Sy --noconfirm --needed
 install_bulk MISE_PACKAGES "Mise packages" mise_installed mise use --global
 install_each GO_PACKAGES "Go packages" go_installed go install
-install_bulk BUN_PACKAGES "Bun packages" bun_installed bun install --global
+# pnpm refuses global installs when its bin dir isn't on PATH, and on a fresh
+# machine .profile isn't linked yet when this runs.
+export PNPM_HOME="${PNPM_HOME:-$HOME/.local/share/pnpm}"
+export PATH="$PNPM_HOME/bin:$PATH"
+
+# pnpm skips lifecycle scripts unless allowed, and tools like claude-code fetch
+# their real binary in postinstall. Trust only the packages listed here, not
+# their transitive deps.
+PNPM_ALLOW_BUILDS=()
+for pkg in "${PNPM_PACKAGES[@]}"; do
+  PNPM_ALLOW_BUILDS+=("--allow-build=$(npm_pkg_name "$pkg")")
+done
+
+install_bulk PNPM_PACKAGES "pnpm packages" pnpm_installed pnpm add --global "${PNPM_ALLOW_BUILDS[@]}"
 
 vscode_ext_installed() {
   echo "$INSTALLED_EXTENSIONS" | grep -qi "^${1}$" || return 1

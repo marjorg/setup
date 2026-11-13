@@ -53,16 +53,6 @@
           "options": {
             "cache_duration": "none"
           },
-          "template": " \ue76f {{ .Full }} ",
-          "foreground": "#3C82F6",
-          "background": "transparent",
-          "type": "bun",
-          "style": "plain"
-        },
-        {
-          "options": {
-            "cache_duration": "none"
-          },
           "template": " \ue627 {{ .Full }} ",
           "foreground": "#7FD5EA",
           "background": "transparent",

@@ -10,9 +10,9 @@ export PATH=$PATH:"$HOME/go/bin"
 # Rust
 export PATH="$HOME/.cargo/bin:$PATH"
 
-# Bun
-export BUN_INSTALL="$HOME/.cache/.bun"
-export PATH="$BUN_INSTALL/bin:$PATH"
+# pnpm global installs
+export PNPM_HOME="$HOME/.local/share/pnpm"
+export PATH="$PNPM_HOME/bin:$PATH"
 
 # OpenCode reads ~/.agents/skills natively, so the ~/.claude/skills fallback only adds duplicates.
 export OPENCODE_DISABLE_CLAUDE_CODE_SKILLS=1
