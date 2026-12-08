@@ -86,6 +86,11 @@ for d in "$DOTFILES_CONFIG"/*/; do
   link "$d" "$dest"
 done
 
+# Omarchy's skill links are gitignored here, so a fresh clone needs them relinked.
+if is_omarchy && command -v omarchy-agent-skills-link >/dev/null; then
+  execute omarchy-agent-skills-link
+fi
+
 CLAUDE_SKILLS="$HOME/.claude/skills"
 AGENT_SKILLS="$DOTFILES_HOME/.agents/skills"
 

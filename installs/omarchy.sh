@@ -17,7 +17,7 @@ post_install() {
     omarchy-default-editor code
   fi
 
-  if [[ "$(omarchy-default-browser)" != "chromium" ]]; then
-    omarchy-default-browser chromium
+  if [[ "$(omarchy-default-browser)" != "chrome" ]]; then
+    omarchy-default-browser chrome
   fi
 }

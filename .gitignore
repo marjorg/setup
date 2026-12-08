@@ -14,6 +14,8 @@ home/.config/omarchy/**
 home/.config/tmux/plugins
 
 home/.config/hypr/shaders
+# Backups Omarchy upgrades write through the symlink.
+home/.config/hypr/*.bak.*
 
 home/.config/zed/conversations
 home/.config/zed/prompts
@@ -23,3 +25,5 @@ home/.config/opencode/**
 !home/.config/opencode/cli.json
 
 home/.agents/AGENTS.local.md
+# Owned by omarchy-agent-skills-link, renamed between releases.
+home/.agents/skills/omarchy*

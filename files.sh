@@ -12,7 +12,6 @@ source "$SCRIPT_DIR/scripts/utils.sh" "$@"
 "$SCRIPT_DIR/scripts/write-ssh-config.sh" "$@"
 "$SCRIPT_DIR/scripts/set-symlinks.sh" "$@"
 "$SCRIPT_DIR/scripts/write-git-config.sh" "$@"
-"$SCRIPT_DIR/scripts/set-login-logo.sh" "$@"
 
 BACKGROUNDS="$DOTFILES_DIR/backgrounds"
 THEME_NAME="$(cat "$HOME/.local/state/omarchy/current/theme.name" 2>/dev/null)"
@@ -28,12 +27,12 @@ else
   log "Warning: Backgrounds directory empty or missing, skipping sync"
 fi
 
-CHROMIUM_POLICIES="/etc/chromium/policies/managed"
-sudo mkdir -p "$CHROMIUM_POLICIES"
+CHROME_POLICIES="/etc/opt/chrome/policies/managed"
+execute sudo mkdir -p "$CHROME_POLICIES"
 
 # Rewrites on any difference, not just when missing, so switching between
 # work and personal runs actually flips the policies on an existing machine.
-write_chromium_policy() {
+write_chrome_policy() {
   local content
   content="$(cat)"
   [[ -f "$1" && "$(cat "$1")" == "$content" ]] && return
@@ -41,7 +40,7 @@ write_chromium_policy() {
 }
 
 # Extension IDs: uBlock Lite, 1Password, React DevTools
-write_chromium_policy "$CHROMIUM_POLICIES/extensions.json" <<EOF
+write_chrome_policy "$CHROME_POLICIES/extensions.json" <<EOF
 {
   "ExtensionInstallForcelist": [
     "ddkjiahejlhfcafbddmgiahcphecmpfh",
@@ -51,8 +50,8 @@ write_chromium_policy "$CHROMIUM_POLICIES/extensions.json" <<EOF
 }
 EOF
 
-# 1Password isn't installed on work machines, so Chromium's own manager fills in.
-write_chromium_policy "$CHROMIUM_POLICIES/policy.json" <<EOF
+# 1Password isn't installed on work machines, so Chrome's own manager fills in.
+write_chrome_policy "$CHROME_POLICIES/policy.json" <<EOF
 {
   "PasswordManagerEnabled": $WORK
 }

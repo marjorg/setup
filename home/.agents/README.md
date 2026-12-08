@@ -11,7 +11,7 @@ Run `./scripts/update-agent-skills.sh` from the repo root to update to the lates
 
 Every upstream file overwrites its local copy, hand edits included. Review the result with `git diff`, and bring back the hand edits worth keeping with `git restore -p -- home/.agents`. Upstream files deleted locally come back, so drop them again if still unwanted.
 
-`.vendored-files` lists what the last update installed: skill folders, and single files under `agents/`, `commands/` and `references/`. The next update deletes anything listed that the new version no longer ships, and makes each listed skill folder match upstream exactly, so stray files inside one are deleted too. Anything unlisted, like the `comments` and `omarchy` skills, is never touched. The script rewrites the list on every run, so don't edit it by hand.
+`.vendored-files` lists what the last update installed: skill folders, and single files under `agents/`, `commands/` and `references/`. The next update deletes anything listed that the new version no longer ships, and makes each listed skill folder match upstream exactly, so stray files inside one are deleted too. Anything unlisted, like the `comments` skill, is never touched. The `omarchy*` skills aren't vendored at all: Omarchy links them in itself with `omarchy-agent-skills-link`, so they're gitignored, and `scripts/set-symlinks.sh` re-runs that linker on Omarchy. The script rewrites the list on every run, so don't edit it by hand.
 
 ## Local patches
 

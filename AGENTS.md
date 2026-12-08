@@ -7,7 +7,7 @@ Personal dotfiles + machine setup for Arch Linux running Omarchy, with the file 
 - `install.sh` — package installer. Sources every `installs/*.sh`, collects package-array declarations from each, then installs them (pacman → yay → mise → go → pnpm → VS Code extensions), skipping anything already installed unless `--update` is passed.
 - `installs/*.sh` — one file per tool/app group (e.g. `go.sh`, `rust.sh`, `apps-coding.sh`). Each just appends to shared arrays (`PACMAN_PACKAGES`, `YAY_PACKAGES`, `MISE_PACKAGES`, `GO_PACKAGES`, `PNPM_PACKAGES`, `VSCODE_EXTENSIONS`) and optionally defines `pre_install()` / `post_install()` hook functions. These files are *sourced*, not executed — see Gotchas.
 - `setup.sh` — curl bootstrap (see `README.md`). Runs before the repo exists, so it can't source `utils.sh`: it checks the OS inline, installs git, and clones the repo to `~/dotfiles`.
-- `files.sh` — post-install machine setup on Omarchy: GPG/SSH key generation, git config templating, symlinking, login logo, background sync, Chromium policy files.
+- `files.sh` — post-install machine setup on Omarchy: GPG/SSH key generation, git config templating, symlinking, background sync, Chrome policy files.
 - `scripts/*.sh` — helpers called by `files.sh` (and `install.sh` via `utils.sh`), each also runnable on its own. `set-symlinks.sh` is the one you'll touch most: it links `home/` into `$HOME`.
 - `templates/*.tmpl` — `gomplate` templates (currently just git config), rendered with env vars exported by the corresponding `scripts/*.sh`.
 - `home/` — mirrors `$HOME`. Everything under here gets symlinked in place by `scripts/set-symlinks.sh`; nothing here is copied.
