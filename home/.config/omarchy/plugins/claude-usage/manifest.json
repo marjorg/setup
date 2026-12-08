@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "claude-usage",
+  "name": "Claude Usage",
+  "version": "1.0.0",
+  "license": "MIT",
+  "description": "Claude Code rate limits and per-model token usage in one bar panel.",
+  "kinds": ["bar-widget"],
+  "entryPoints": {
+    "barWidget": "Panel.qml"
+  },
+  "barWidget": {
+    "displayName": "Claude Usage",
+    "description": "The Claude mark with your session limit beside it; the panel shows every limit window and the tokens each model has used, today and all time.",
+    "category": "AI",
+    "aliases": ["claude", "claude-usage"],
+    "allowMultiple": false,
+    "defaultSection": "right",
+    "defaults": {
+      "refreshIntervalSec": 900,
+      "showPercent": true
+    },
+    "schema": [
+      { "key": "refreshIntervalSec", "type": "integer", "label": "Refresh interval (seconds)", "min": 60, "max": 3600, "step": 30, "defaultValue": 900 },
+      { "key": "showPercent", "type": "boolean", "label": "Show session percent in the bar", "defaultValue": true }
+    ]
+  }
+}

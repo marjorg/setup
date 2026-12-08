@@ -55,10 +55,10 @@
           "id": "omarchy.tray"
         },
         {
-          "id": "omarchy.bluetooth"
+          "id": "claude-usage"
         },
         {
-          "id": "omarchy.agents"
+          "id": "omarchy.bluetooth"
         },
         {
           "id": "omarchy.network"
@@ -72,7 +72,8 @@
         {
           "id": "omarchy.power"
         }
-      ]
+      ],
+      "tray": []
     },
     "position": "top",
     "background": "opaque"

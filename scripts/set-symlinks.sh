@@ -52,6 +52,14 @@ if is_omarchy; then
   link "$DOTFILES_CONFIG/omarchy/shell.json" "$HOME_CONFIG/omarchy/shell.json"
   link "$DOTFILES_CONFIG/omarchy/defaults/agent" "$HOME_CONFIG/omarchy/defaults/agent"
   link "$DOTFILES_CONFIG/xdg-terminals.list" "$HOME_CONFIG/xdg-terminals.list"
+
+  # Linked one by one so plugins added from the catalog stay local to the
+  # machine instead of landing in the repo.
+  for plugin in "$DOTFILES_CONFIG"/omarchy/plugins/*/; do
+    [[ -d "$plugin" ]] || continue
+    plugin=${plugin%/}
+    link "$plugin" "$HOME_CONFIG/omarchy/plugins/$(basename "$plugin")"
+  done
 fi
 
 for d in "$DOTFILES_CONFIG"/*/; do
