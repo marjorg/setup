@@ -33,8 +33,8 @@ o.rebind("SUPER + SHIFT + S", "Screenshot to clipboard", "omarchy-capture-screen
 
 -- Swap the launcher menus: Super+Space goes straight to apps, Super+Alt+Space
 -- opens the full Omarchy menu (settings, themes, etc).
-o.rebind("SUPER + SPACE", "Apps menu", "omarchy-menu toggle apps")
-o.rebind("SUPER + ALT + SPACE", "Omarchy menu", "omarchy-menu toggle")
+o.rebind("SUPER + SPACE", "Apps", { ipc = "omarchy.dock.apps" })
+o.rebind("SUPER + ALT + SPACE", "Omarchy menu", { menu = "root" })
 
 -- Move window to workspace without following it
 for workspace = 1, 10 do

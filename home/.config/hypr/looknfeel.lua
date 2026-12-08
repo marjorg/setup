@@ -20,6 +20,9 @@ hl.config({
   },
 })
 
+hl.env("HYPRCURSOR_SIZE", "20")
+hl.env("XCURSOR_SIZE", "20")
+
 -- Stop apps from yanking focus (and the workspace) when they request activation.
 -- They mark themselves urgent instead.
 hl.config({

@@ -35,10 +35,3 @@
 
 -- Variable refresh rate (0 = off, 1 = always, 2 = fullscreen only, 3 = fullscreen games/video).
 -- hl.config({ misc = { vrr = 2 } })
-
--- Kept from your earlier monitors.lua, which is saved as monitors.lua.bak.1796751843.
-hl.env("HYPRCURSOR_SIZE", "20")
-hl.env("XCURSOR_SIZE", "20")
-
-hl.monitor({ output = "eDP-1", mode = "preferred", position = "0x1152", scale = 1.25 })
-hl.monitor({ output = "HDMI-A-1", mode = "preferred", position = "0x0", scale = 1.25 })
