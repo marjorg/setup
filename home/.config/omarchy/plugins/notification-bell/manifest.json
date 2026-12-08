@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "notification-bell",
+  "name": "Notification Bell",
+  "version": "1.0.0",
+  "license": "MIT",
+  "description": "A bell in the bar that lists the notifications you missed.",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "Notification Bell",
+    "description": "Click for the notifications that went by unanswered, with a button to clear them; right-click toggles Do Not Disturb.",
+    "category": "System",
+    "aliases": [
+      "notifications",
+      "bell"
+    ],
+    "allowMultiple": false,
+    "defaultSection": "right"
+  }
+}

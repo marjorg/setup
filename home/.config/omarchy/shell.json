@@ -71,6 +71,9 @@
         },
         {
           "id": "omarchy.power"
+        },
+        {
+          "id": "notification-bell"
         }
       ],
       "tray": []
