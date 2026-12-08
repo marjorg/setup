@@ -35,8 +35,9 @@ execute sudo mkdir -p "$CHROME_POLICIES"
 write_chrome_policy() {
   local content
   content="$(cat)"
-  [[ -f "$1" && "$(cat "$1")" == "$content" ]] && return
-  execute sudo cp /dev/stdin "$1" <<< "$content"
+  [[ -r "$1" && "$(cat "$1")" == "$content" ]] && return
+  # cp would inherit stdin's 0600 mode, leaving the policy unreadable to Chrome.
+  execute sudo install -m 644 /dev/stdin "$1" <<< "$content"
 }
 
 # Extension IDs: uBlock Lite, 1Password, React DevTools
