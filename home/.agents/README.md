@@ -1,9 +1,9 @@
 # Agent config shared across harnesses
 
-Various skills, references, commands and agents are vendored from https://github.com/addyosmani/agent-skills (version 0.6.16). These single skills are vendored from repos that don't tag releases, so they're pinned by commit:
+Various skills, references, commands and agents are vendored from https://github.com/addyosmani/agent-skills (version 0.6.19). These single skills are vendored from repos that don't tag releases, so they're pinned by commit:
 
-- `unslop` from https://github.com/cursor/plugins/tree/main/pstack/skills/unslop (commit bc697d0)
-- `diagram-design` from https://github.com/cathrynlavery/diagram-design/tree/main/skills/diagram-design (commit 1108429)
+- `unslop` from https://github.com/cursor/plugins/tree/main/pstack/skills/unslop (commit 2f87c85)
+- `diagram-design` from https://github.com/cathrynlavery/diagram-design/tree/main/skills/diagram-design (commit 9e438a1)
 
 ## Updating
 
